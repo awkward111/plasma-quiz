@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Plasma quiz: how trillionlined are you?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A1512" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container" id="app" aria-live="off">
+      <!-- Intro Screen -->
+      <section id="intro-screen" class="screen is-active" aria-labelledby="intro-title">
+        <h1 id="intro-title" class="title">Plasma quiz: how trillionlined are you?</h1>
+        <p class="subtitle">10 questions. zero spoilers. big flex at the end.</p>
+        <div class="actions">
+          <button id="start-btn" class="btn btn--primary">start quiz</button>
+          <a
+            id="follow-btn-intro"
+            class="btn btn--secondary"
+            href="https://x.com/PlasmaFDN"
+            target="_blank"
+            rel="noopener noreferrer"
+            >follow plasma on X</a
+          >
+        </div>
+      </section>
+
+      <!-- Quiz Screen -->
+      <section id="quiz-screen" class="screen" aria-labelledby="quiz-title" hidden>
+        <div class="quiz-header">
+          <p id="counter" class="counter" aria-live="polite"></p>
+        </div>
+
+        <!-- live region for announcing question changes (polite) -->
+        <p id="live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+
+        <h2 id="quiz-title" class="question" tabindex="-1"></h2>
+
+        <form id="options-form">
+          <fieldset class="options-group">
+            <legend class="visually-hidden">Choose one answer</legend>
+            <div id="options" class="options"></div>
+          </fieldset>
+        </form>
+
+        <div class="actions">
+          <button id="next-btn" class="btn btn--primary" disabled>Next</button>
+        </div>
+      </section>
+
+      <!-- Results Screen -->
+      <section id="results-screen" class="screen" aria-labelledby="results-title" hidden>
+        <h2 id="results-title" class="title">Your results</h2>
+        <div class="results-core">
+          <p id="results-summary" class="results-summary"></p>
+          <p id="results-msg" class="results-msg"></p>
+        </div>
+        <div class="actions">
+          <button id="restart-btn" class="btn btn--primary">start quiz again</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

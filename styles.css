@@ -1,0 +1,283 @@
+/* ================================
+   Plasma Quiz — styles.css
+   Centered container + accessible UI
+   ================================ */
+
+/* ---------- Color Tokens ---------- */
+:root {
+  /* Greens */
+  --green-50:  #DCEFEA;
+  --green-300: #6DB0A0;
+  --green-500: #2F6558;
+  --green-700: #162F29;
+  --green-800: #10231E;
+  --green-900: #0A1512;
+
+  /* Lion */
+  --lion-100: #E8E6E3;
+  --lion-300: #CAC2AF;
+  --lion-500: #9E8E6D;
+  --lion-600: #7A6D52;
+  --lion-800: #3F392D;
+  --lion-900: #1C1A17;
+
+  /* Cyan */
+  --cyan-50:  #D8E6F3;
+  --cyan-300: #95BEE4;
+  --cyan-500: #598DC5;
+  --cyan-600: #4274A9;
+  --cyan-800: #1F3C5C;
+  --cyan-900: #0B1A28;
+
+  /* Neutrals */
+  --black: #000000;
+  --white: #FFFFFF;
+
+  /* App-level decisions */
+  --bg: var(--green-900);
+  --surface: var(--lion-900);
+  --text: var(--lion-100);
+  --muted: #bfc4c3;
+  --accent: var(--cyan-600);
+  --accent-hover: var(--cyan-500);
+  --primary: var(--green-500);
+  --primary-hover: #2a5a4e;
+  --focus-ring: var(--cyan-300);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --radius: 18px;
+
+  /* Timing */
+  --dur: 240ms;
+  --easing: cubic-bezier(.2,.65,.2,1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root { --surface: #221f1b; }
+}
+
+/* ---------- Base + Centering ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  min-height: 100dvh;                /* full viewport height including dynamic bars */
+  display: grid;                      /* center the main container */
+  place-items: center;
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 20% 10%, rgba(66,116,169,0.1), transparent 60%),
+              radial-gradient(900px 600px at 80% 90%, rgba(47,101,88,0.12), transparent 60%),
+              var(--bg);
+  line-height: 1.55;
+}
+
+/* Main centered card container */
+.container {
+  width: 100%;
+  max-width: 840px;
+  padding: clamp(16px, 4vw, 24px);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Screens (only one visible at a time)
+   Keep transitions but move the "card" look to .container */
+.screen {
+  border-radius: inherit;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur) var(--easing), transform var(--dur) var(--easing);
+  /* no inner padding, the container provides it */
+}
+
+.screen.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[hidden] { display: none !important; }
+
+/* Typography */
+.title {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.1;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0 0 24px;
+  font-size: clamp(16px, 3.2vw, 18px);
+}
+
+.question {
+  font-size: clamp(20px, 4vw, 26px);
+  margin: 8px 0 16px;
+}
+
+/* Counter */
+.counter {
+  display: inline-block;
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--surface), var(--green-700) 45%);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--cyan-50);
+  margin: 0 0 8px;
+}
+
+/* Options as cards */
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.options-group {
+  border: 0;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: transform var(--dur) var(--easing), border-color var(--dur) var(--easing), background var(--dur) var(--easing);
+}
+
+.option:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent), transparent 60%);
+}
+
+.option:has(input:focus-visible),
+.option:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus-ring), transparent 70%);
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.option .bullet {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid var(--cyan-600);
+  display: inline-block;
+  flex: 0 0 18px;
+  outline: none;
+}
+
+.option input:checked + .bullet {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 5px var(--accent);
+}
+
+.option .label {
+  font-size: clamp(16px, 3.2vw, 18px);
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform var(--dur) var(--easing), background var(--dur) var(--easing), border-color var(--dur) var(--easing), color var(--dur) var(--easing);
+  color: var(--white);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--focus-ring), transparent 75%);
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary), var(--accent) 25%), var(--primary));
+  border-color: color-mix(in srgb, var(--primary), white 10%);
+}
+.btn--primary:hover { background: linear-gradient(180deg, var(--primary-hover), var(--primary)); }
+.btn--primary:active { transform: translateY(1px) scale(0.99); }
+
+.btn--secondary {
+  background: transparent;
+  color: var(--cyan-50);
+  border-color: color-mix(in srgb, var(--accent), transparent 60%);
+}
+.btn--secondary:hover {
+  background: color-mix(in srgb, var(--accent), transparent 90%);
+  border-color: color-mix(in srgb, var(--accent), transparent 30%);
+}
+
+.btn[disabled],
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Actions row */
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* Results */
+.results-summary {
+  font-size: clamp(22px, 4.5vw, 28px);
+  font-weight: 700;
+  margin: 6px 0 4px;
+}
+
+.results-msg {
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+/* Focus visibility helper */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0; padding: 0; margin: -1px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
